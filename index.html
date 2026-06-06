@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jogo do Perfil Competitivo - Adivinhe palavras com base em dicas progressivas">
+    <meta name="theme-color" content="#2b6cb0">
+    <title>Jogo do Perfil Competitivo</title>
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" sizes="any">
+</head>
+<body>
+    <div id="loading" class="tela-carregamento">
+        <div class="spinner"></div>
+        <p>Carregando jogo...</p>
+    </div>
+
+    <header class="cabecalho-jogo">
+        <h1>Jogo do Perfil</h1>
+    </header>
+
+    <main class="conteudo-principal container">
+        <!-- Tela Inicial -->
+        <section id="tela-inicial" class="tela tela-ativa" aria-labelledby="titulo-inicial">
+            <h2 id="titulo-inicial">Adicione os jogadores:</h2>
+            <div id="jogadores-container">
+                <div class="jogador-input">
+                    <label for="jogador1" class="sr-only">Nome do Jogador</label>
+                    <input type="text" id="jogador1" placeholder="Nome do Jogador" class="jogador-nome">
+                    <button onclick="adicionarJogador()" aria-label="Adicionar jogador">+</button>
+                </div>
+            </div>
+            <div id="lista-jogadores" role="list"></div>
+            
+            <div class="modo-jogo">
+                <h3>Modo de Jogo:</h3>
+                <div class="opcoes-modo">
+                    <label>
+                        <input type="radio" name="modo" value="rodadas" checked> 
+                        Tradicional (cada um lê em rodadas alternadas)
+                    </label>
+                    <label>
+                        <input type="radio" name="modo" value="unico-leitor"> 
+                        Único leitor (todos podem pontuar sempre)
+                    </label>
+                </div>
+            </div>
+            
+            <button onclick="iniciarJogo()" class="btn-primario">Iniciar Jogo</button>
+        </section>
+
+        <!-- Tela de Rodada -->
+        <section id="tela-rodada" class="tela" aria-labelledby="titulo-palavra">
+            <div id="info-rodada" class="vez-jogador"></div>
+            <div class="palavra-categoria">
+                <h2 id="titulo-palavra" class="palavra-atual"></h2>
+                <p id="categoria" class="categoria-palavra"></p>
+            </div>
+            
+            <section class="dicas-container" aria-labelledby="titulo-dicas">
+                <h3 id="titulo-dicas" class="titulo-dicas">Dicas:</h3>
+                <div id="lista-dicas" class="lista-dicas" role="list"></div>
+            </section>
+            
+            <div class="controles-rodada">
+                <button id="btn-finalizar" onclick="finalizarRodada()" class="btn-verde">Finalizar Rodada</button>
+            </div>
+        </section>
+
+        <!-- Tela de Vencedor -->
+        <section id="tela-vencedor" class="tela" aria-labelledby="titulo-vencedor">
+            <h2 id="titulo-vencedor">Rodada Concluída!</h2>
+            <div id="vencedor-container">
+                <h3 id="vencedor-nome"></h3>
+                <p id="vencedor-pontos" class="pontuacao-rodada"></p>
+            </div>
+            <div class="tabela-container">
+                <table id="pontuacao-table" aria-describedby="descricao-tabela">
+                    <caption id="descricao-tabela" class="sr-only">Pontuação dos jogadores</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Jogador</th>
+                            <th scope="col">Pontos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pontuacao-body"></tbody>
+                </table>
+            </div>
+            <div class="controles">
+                <button onclick="confirmarProximaRodada()" class="btn-verde">Próxima Rodada</button>
+                <button onclick="finalizarJogo()" class="btn-vermelho">Finalizar Jogo</button>
+                <button onclick="novoJogo()" class="btn-primario">Novo Jogo</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Vencedor -->
+    <div class="modal-vencedor" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+        <div class="modal-conteudo">
+            <h2 id="titulo-modal">Quem acertou a palavra?</h2>
+            <div id="opcoes-vencedor" role="list"></div>
+            <button onclick="fecharModal()" class="btn-vermelho">Cancelar</button>
+        </div>
+    </div>
+
+    <footer class="rodape-jogo">
+        <p>Desenvolvido com ❤️ por você</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

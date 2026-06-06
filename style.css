@@ -1,0 +1,469 @@
+:root {
+  --cor-primaria: #2b6cb0;
+  --cor-secundaria: #4299e1;
+  --cor-sucesso: #38a169;
+  --cor-erro: #e53e3e;
+  --cor-fundo: #f0f9ff;
+  --cor-texto: #2d3748;
+  --cor-texto-claro: #4a5568;
+  --cor-fundo-card: #ffffff;
+  --cor-fundo-dica: #f8fafc;
+  --cor-fundo-dica-revelada: #e0f7fa;
+  
+  --fonte-titulo: 1.8rem;
+  --fonte-subtitulo: 1.5rem;
+  --fonte-normal: 1rem;
+  --fonte-pequena: 0.85rem;
+  
+  --borda-arredondada: 10px;
+  --sombra-box: 0 0 5px rgba(0,0,0,0.1);
+  --transicao-rapida: all 0.2s ease-out;
+}
+
+/* Reset e Estilos Globais */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  padding: 10px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Layout Principal */
+.container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: var(--cor-fundo-card);
+  border-radius: var(--borda-arredondada);
+  padding: 20px;
+  box-shadow: var(--sombra-box);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cabecalho-jogo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.cabecalho-jogo h1 {
+  color: var(--cor-primaria);
+  font-size: var(--fonte-titulo);
+}
+
+.rodape-jogo {
+  text-align: center;
+  margin-top: 20px;
+  padding: 10px;
+  color: var(--cor-texto-claro);
+  font-size: var(--fonte-pequena);
+}
+
+/* Telas */
+.tela {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  gap: 20px;
+}
+
+.tela-ativa {
+  display: flex;
+}
+
+/* Tela de Carregamento */
+.tela-carregamento {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: opacity 0.3s ease;
+}
+
+.tela-carregamento .spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--cor-primaria);
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Componentes do Jogo */
+.palavra-categoria {
+  text-align: center;
+  margin: 15px 0;
+}
+
+.palavra-atual {
+  font-size: var(--fonte-titulo);
+  font-weight: bold;
+  color: var(--cor-primaria);
+  margin-bottom: 5px;
+}
+
+.categoria-palavra {
+  font-size: var(--fonte-normal);
+  color: var(--cor-texto-claro);
+  font-style: italic;
+}
+
+.vez-jogador {
+  font-size: var(--fonte-normal);
+  font-weight: bold;
+  text-align: center;
+  color: var(--cor-secundaria);
+  padding: 5px;
+  background-color: #ebf8ff;
+  border-radius: 5px;
+}
+
+.dicas-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo-dicas {
+  font-size: var(--fonte-subtitulo);
+  margin-bottom: 10px;
+  color: var(--cor-primaria);
+}
+
+.lista-dicas {
+  flex: 1;
+  overflow-y: auto;
+  padding: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cor-secundaria) var(--cor-fundo-dica);
+}
+
+.lista-dicas::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lista-dicas::-webkit-scrollbar-track {
+  background: var(--cor-fundo-dica);
+}
+
+.lista-dicas::-webkit-scrollbar-thumb {
+  background-color: var(--cor-secundaria);
+  border-radius: 10px;
+}
+
+.dica-item {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: var(--cor-fundo-dica);
+  cursor: pointer;
+  transition: var(--transicao-rapida);
+}
+
+.dica-item:hover {
+  background-color: #f0f4f8;
+}
+
+.dica-item.revelada {
+  background-color: var(--cor-fundo-dica-revelada);
+}
+
+.dica-texto {
+  display: none;
+}
+
+.dica-item.revelada .dica-texto {
+  display: inline;
+  animation: revelarDica 0.3s ease-out;
+}
+
+@keyframes revelarDica {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botões */
+button {
+  background-color: var(--cor-secundaria);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: var(--fonte-normal);
+  border-radius: var(--borda-arredondada);
+  cursor: pointer;
+  margin: 5px;
+  transition: var(--transicao-rapida);
+  min-width: 120px;
+}
+
+button:hover, button:focus {
+  opacity: 0.9;
+  transform: scale(1.02);
+  outline: none;
+}
+
+button:focus {
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+
+.btn-verde {
+  background-color: var(--cor-sucesso);
+}
+
+.btn-vermelho {
+  background-color: var(--cor-erro);
+}
+
+.btn-primario {
+  background-color: var(--cor-primaria);
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+.btn-ninguem {
+  background-color: #6b7280;
+  margin-top: 10px;
+}
+
+.btn-ninguem:hover {
+  background-color: #4b5563;
+}
+
+/* Formulário de Jogadores */
+#jogadores-container {
+  margin: 20px 0;
+}
+
+.jogador-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.jogador-input input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: var(--fonte-normal);
+  transition: var(--transicao-rapida);
+}
+
+.jogador-input input:focus {
+  border-color: var(--cor-secundaria);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+}
+
+#lista-jogadores {
+  text-align: left;
+  margin: 10px 0;
+  padding: 0 10px;
+}
+
+/* Modos de jogo */
+.modo-jogo {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: #f8fafc;
+  border-radius: var(--borda-arredondada);
+}
+
+.opcoes-modo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.opcoes-modo label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.opcoes-modo input[type="radio"] {
+  accent-color: var(--cor-primaria);
+}
+
+/* Tabela de Pontuação */
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 15px 0;
+  border-radius: var(--borda-arredondada);
+  box-shadow: var(--sombra-box);
+}
+
+#pontuacao-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#pontuacao-table th, #pontuacao-table td {
+  padding: 12px;
+  text-align: center;
+}
+
+#pontuacao-table th {
+  background-color: var(--cor-primaria);
+  color: white;
+}
+
+#pontuacao-table tr:nth-child(even) {
+  background-color: var(--cor-fundo-dica);
+}
+
+#pontuacao-table tr:hover {
+  background-color: #ebf8ff;
+}
+
+/* Modal */
+.modal-vencedor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+.modal-conteudo {
+  background: white;
+  padding: 25px;
+  border-radius: var(--borda-arredondada);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  animation: modalEntrada 0.3s ease-out;
+}
+
+@keyframes modalEntrada {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#opcoes-vencedor {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#opcoes-vencedor button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 0;
+}
+
+.pontuacao-rodada {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--cor-sucesso);
+  margin: 10px 0;
+}
+
+/* Controles */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.controles button {
+  margin: 0;
+  flex: 1;
+  min-width: 120px;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  :root {
+    --fonte-titulo: 1.5rem;
+    --fonte-subtitulo: 1.2rem;
+  }
+  
+  .container {
+    padding: 15px;
+  }
+  
+  button {
+    padding: 8px 12px;
+    font-size: var(--fonte-pequena);
+    min-width: 100px;
+  }
+  
+  .jogador-input {
+    flex-direction: column;
+  }
+  
+  .jogador-input input {
+    width: 100%;
+  }
+  
+  .palavra-atual {
+    font-size: 1.8rem;
+  }
+  
+  .controles {
+    flex-direction: column;
+  }
+  
+  .controles button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .jogador-input button {
+    width: 100%;
+  }
+}
